@@ -5,9 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light dark">
   <meta name="description" content="Reply Round is a desktop app that reads job-application emails in Gmail and keeps one card per application on a private board on your computer.">
+  <meta name="application-name" content="Reply Round">
+  <meta property="og:site_name" content="Reply Round">
+  <meta property="og:title" content="Reply Round">
+  <meta property="og:image" content="https://www.replyround.app/logo.png">
   <title>Reply Round</title>
   <link rel="canonical" href="https://replyround.app/">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='2' width='4' height='12' rx='1.5' fill='%233f73d9'/%3E%3Crect x='6' y='2' width='4' height='8' rx='1.5' fill='%23d08a1d'/%3E%3Crect x='11' y='2' width='4' height='5' rx='1.5' fill='%23259b66'/%3E%3C/svg%3E">
+  <link rel="icon" href="/logo.png" type="image/png">
   <style>
     :root {
       color-scheme: light dark;
@@ -64,6 +68,18 @@
       font-weight: 750;
       letter-spacing: -.03em;
       font-size: 20px;
+    }
+
+    .brand img,
+    .hero-logo {
+      display: block;
+      border-radius: 10px;
+    }
+
+    .hero-logo {
+      width: 96px;
+      height: 96px;
+      margin: 0 0 18px;
     }
 
     nav {
@@ -198,7 +214,7 @@
   <header>
     <div class="wrap top">
       <a class="brand" href="/">
-        <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="4" height="12" rx="1.5" fill="#3f73d9"/><rect x="6" y="2" width="4" height="8" rx="1.5" fill="#d08a1d"/><rect x="11" y="2" width="4" height="5" rx="1.5" fill="#259b66"/></svg>
+        <img src="/logo.png" width="40" height="40" alt="">
         Reply Round
       </a>
       <nav aria-label="Site">
@@ -210,6 +226,7 @@
 
   <main class="wrap">
     <div class="hero">
+      <img class="hero-logo" src="/logo.png" width="96" height="96" alt="Reply Round logo">
       <h1>Keep every job application in one place.</h1>
       <p class="lede">Reply Round is a desktop app that reads job-application emails in your Gmail and turns them into a private board on your computer. Confirmations, interview invites, offers, and rejections update the matching card.</p>
       <div class="lanes" aria-hidden="true">
