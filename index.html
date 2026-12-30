@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Reply Round is a desktop app that reads job-application emails in Gmail and keeps one card per application on a private board on your computer.">
+  <title>Reply Round</title>
+  <link rel="canonical" href="https://replyround.app/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect x='1' y='2' width='4' height='12' rx='1.5' fill='%233f73d9'/%3E%3Crect x='6' y='2' width='4' height='8' rx='1.5' fill='%23d08a1d'/%3E%3Crect x='11' y='2' width='4' height='5' rx='1.5' fill='%23259b66'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --page: light-dark(#eef1f3, #14181b);
+      --surface: light-dark(#ffffff, #20262b);
+      --ink: light-dark(#17212b, #e9eef1);
+      --ink-soft: light-dark(#55636f, #9dabb5);
+      --line: light-dark(#d5dce1, #353e45);
+      --applied: light-dark(#2f64cc, #7ba5f5);
+      --interview: light-dark(#a86608, #e9ae4d);
+      --offer: light-dark(#157f50, #5cc794);
+      --shadow: 0 1px 2px rgb(20 35 50 / .07), 0 2px 6px rgb(20 35 50 / .05);
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body { margin: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background: var(--page);
+      color: var(--ink);
+      font: 400 16px/1.55 system-ui, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--applied); }
+
+    .wrap {
+      width: min(920px, calc(100% - 40px));
+      margin: 0 auto;
+    }
+
+    header {
+      padding: 22px 0 8px;
+    }
+
+    .top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      color: inherit;
+      text-decoration: none;
+      font-weight: 750;
+      letter-spacing: -.03em;
+      font-size: 20px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      font-size: 15px;
+    }
+
+    nav a {
+      color: var(--ink-soft);
+      text-decoration: none;
+    }
+
+    nav a:hover { color: var(--ink); }
+
+    main { flex: 1; padding: 28px 0 56px; }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+      padding: 36px 34px 32px;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(32px, 5vw, 46px);
+      line-height: 1.08;
+      letter-spacing: -.04em;
+    }
+
+    .lede {
+      margin: 0;
+      max-width: 40rem;
+      color: var(--ink-soft);
+      font-size: 18px;
+    }
+
+    .lanes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 28px;
+    }
+
+    .lane {
+      border-radius: 10px;
+      padding: 12px 12px 14px;
+      background: var(--page);
+      border-top: 3px solid var(--applied);
+    }
+
+    .lane.interview { border-top-color: var(--interview); }
+    .lane.offer { border-top-color: var(--offer); }
+
+    .lane strong {
+      display: block;
+      font-size: 13px;
+      letter-spacing: .02em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 8px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 14px;
+    }
+
+    .card + .card { margin-top: 8px; }
+
+    .card span {
+      display: block;
+      color: var(--ink-soft);
+      font-size: 13px;
+    }
+
+    section { margin-top: 36px; }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 22px;
+      letter-spacing: -.02em;
+    }
+
+    p { margin: 0 0 12px; }
+
+    ul { margin: 0; padding-left: 1.2rem; }
+    li + li { margin-top: 8px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 20px 20px 8px;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 20px 0 28px;
+      color: var(--ink-soft);
+      font-size: 14px;
+    }
+
+    .foot {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px 18px;
+    }
+
+    footer a { color: inherit; }
+
+    @media (max-width: 700px) {
+      .hero { padding: 26px 20px 22px; }
+      .lanes, .grid { grid-template-columns: 1fr; }
+      .top { align-items: flex-start; flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap top">
+      <a class="brand" href="/">
+        <svg width="22" height="22" viewBox="0 0 16 16" aria-hidden="true"><rect x="1" y="2" width="4" height="12" rx="1.5" fill="#3f73d9"/><rect x="6" y="2" width="4" height="8" rx="1.5" fill="#d08a1d"/><rect x="11" y="2" width="4" height="5" rx="1.5" fill="#259b66"/></svg>
+        Reply Round
+      </a>
+      <nav aria-label="Site">
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="mailto:kentwalden1@gmail.com">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="hero">
+      <h1>Keep every job application in one place.</h1>
+      <p class="lede">Reply Round is a desktop app that reads job-application emails in your Gmail and turns them into a private board on your computer. Confirmations, interview invites, offers, and rejections update the matching card.</p>
+      <div class="lanes" aria-hidden="true">
+        <div class="lane">
+          <strong>Applied</strong>
+          <div class="card">Northline Labs<span>Software Engineer Intern</span></div>
+          <div class="card">Harbor Analytics<span>Data Analyst</span></div>
+        </div>
+        <div class="lane interview">
+          <strong>Interview</strong>
+          <div class="card">Cedar &amp; Co.<span>Product Designer</span></div>
+        </div>
+        <div class="lane offer">
+          <strong>Offer</strong>
+          <div class="card">Brightpath<span>Research Assistant</span></div>
+        </div>
+      </div>
+    </div>
+
+    <section>
+      <h2>What Reply Round does</h2>
+      <p>After you sign in with Google, Reply Round looks through recent Gmail messages that look like job-application mail. It decides whether each message is an application update, pulls out the company, role, and interview time when they are present, and updates a card for that application.</p>
+      <div class="grid">
+        <div class="panel">
+          <h2>On the board</h2>
+          <ul>
+            <li>One card per application, grouped by status</li>
+            <li>Interview times and reminders taken from the email or calendar invite</li>
+            <li>A review lane when a message is unclear</li>
+            <li>A flow chart of how applications move from applied to interview, offer, rejection, or no response</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>On your computer</h2>
+          <ul>
+            <li>The app runs locally and opens in your browser at a local address</li>
+            <li>Gmail access is read-only. Reply Round cannot send, change, or delete mail</li>
+            <li>Mailbox data stays on your machine. It is not uploaded to a Reply Round server</li>
+            <li>You can disconnect Gmail from the board at any time</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Google account access</h2>
+      <p>Reply Round asks for read-only Gmail access so it can find application emails and show your job search on the board. Google shows a consent screen before any mailbox data is read. The <a href="/privacy.html">Privacy Policy</a> explains what is accessed, what is stored, and how to remove that access.</p>
+    </section>
+
+    <section>
+      <h2>Contact</h2>
+      <p>Questions about Reply Round or this website: <a href="mailto:kentwalden1@gmail.com">kentwalden1@gmail.com</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <span>Reply Round · <a href="https://replyround.app">replyround.app</a></span>
+      <span><a href="/privacy.html">Privacy Policy</a> · <a href="mailto:kentwalden1@gmail.com">kentwalden1@gmail.com</a></span>
+    </div>
+  </footer>
+</body>
+</html>
